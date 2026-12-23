@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1:1 Manager Briefing — Mohit Nathwani — 21 Dec 2026</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface2: #22263a;
+      --border: #2e3250;
+      --accent: #4f7ef5;
+      --accent2: #6ee7b7;
+      --accent3: #f59e4f;
+      --text: #e2e8f0;
+      --muted: #8b93b0;
+      --red: #f87171;
+      --amber: #fbbf24;
+      --green: #34d399;
+      --blue: #60a5fa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 2rem;
+      line-height: 1.6;
+    }
+
+    /* ── Header ── */
+    .header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .header-left h1 { font-size: 1.6rem; font-weight: 700; color: #fff; }
+    .header-left p { color: var(--muted); font-size: 0.9rem; margin-top: 0.3rem; }
+    .badge {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.4rem 0.9rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* ── Progress bar ── */
+    .progress-bar-wrap {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.3rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+    .progress-bar-wrap .label { font-size: 0.82rem; color: var(--muted); white-space: nowrap; }
+    .progress-bar-wrap .bar-outer {
+      flex: 1;
+      height: 8px;
+      background: var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .progress-bar-wrap .bar-inner {
+      height: 100%;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+    .progress-bar-wrap .pct { font-size: 0.82rem; color: var(--text); font-weight: 600; white-space: nowrap; }
+
+    /* ── Section ── */
+    .section { margin-bottom: 2.5rem; }
+    .section-header { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1.2rem; }
+    .section-icon {
+      width: 32px; height: 32px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .section-title { font-size: 1.1rem; font-weight: 600; color: #fff; }
+    .section-sub { font-size: 0.78rem; color: var(--muted); margin-top: 0.1rem; }
+
+    /* ── Cards grid ── */
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.2rem;
+    }
+    .card-title {
+      font-weight: 600; font-size: 0.95rem; color: #fff;
+      margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .card p { font-size: 0.85rem; color: var(--muted); margin-top: 0.25rem; }
+
+    /* ── Status dot ── */
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .dot-green  { background: var(--green); }
+    .dot-amber  { background: var(--amber); }
+    .dot-blue   { background: var(--blue); }
+    .dot-red    { background: var(--red); }
+    .dot-muted  { background: var(--muted); }
+
+    /* ── Publisher table ── */
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th {
+      background: var(--surface2); color: var(--muted); text-align: left;
+      padding: 0.6rem 0.9rem; font-weight: 500; font-size: 0.78rem;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--border);
+      color: var(--text); vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--surface2); }
+    .tag {
+      display: inline-block; padding: 0.15rem 0.55rem;
+      border-radius: 4px; font-size: 0.72rem; font-weight: 600;
+    }
+    .tag-red    { background: rgba(248,113,113,0.15); color: var(--red);   border: 1px solid rgba(248,113,113,0.25); }
+    .tag-amber  { background: rgba(251,191,36,0.12);  color: var(--amber); border: 1px solid rgba(251,191,36,0.2); }
+    .tag-green  { background: rgba(52,211,153,0.1);   color: var(--green); border: 1px solid rgba(52,211,153,0.2); }
+    .tag-blue   { background: rgba(96,165,250,0.12);  color: var(--blue);  border: 1px solid rgba(96,165,250,0.2); }
+    .tag-muted  { background: rgba(139,147,176,0.12); color: var(--muted); border: 1px solid rgba(139,147,176,0.2); }
+
+    /* ── Divider label ── */
+    .divider-label {
+      font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.07em; color: var(--muted); margin: 1rem 0 0.5rem;
+    }
+
+    /* ── Action list ── */
+    .action-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .action-list li {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      padding: 0.75rem 1rem; font-size: 0.87rem; display: flex; align-items: flex-start; gap: 0.6rem;
+    }
+    .action-list li .owner {
+      margin-left: auto; font-size: 0.75rem; color: var(--muted);
+      white-space: nowrap; padding-left: 1rem;
+    }
+
+    /* ── Info block ── */
+    .info-block {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.1rem 1.3rem; font-size: 0.88rem; color: var(--text);
+    }
+    .info-block p { margin-bottom: 0.5rem; }
+    .info-block p:last-child { margin-bottom: 0; }
+
+    /* ── Status pill ── */
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 20px; padding: 0.2rem 0.7rem; font-size: 0.75rem; color: var(--muted);
+    }
+
+    /* ── Note ── */
+    .note {
+      background: rgba(79,126,245,0.08); border: 1px solid rgba(79,126,245,0.2);
+      border-radius: 8px; padding: 0.7rem 1rem; font-size: 0.83rem;
+      color: var(--blue); margin-top: 0.8rem;
+    }
+    .note-red {
+      background: rgba(248,113,113,0.07); border: 1px solid rgba(248,113,113,0.2);
+      border-radius: 8px; padding: 0.7rem 1rem; font-size: 0.83rem;
+      color: var(--red); margin-top: 0.8rem;
+    }
+
+    /* ── Deadline pill ── */
+    .deadline {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      background: rgba(248,113,113,0.1); border: 1px solid rgba(248,113,113,0.25);
+      border-radius: 20px; padding: 0.15rem 0.6rem; font-size: 0.73rem; color: var(--red);
+      font-weight: 600;
+    }
+    .deadline-amber {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      background: rgba(251,191,36,0.1); border: 1px solid rgba(251,191,36,0.25);
+      border-radius: 20px; padding: 0.15rem 0.6rem; font-size: 0.73rem; color: var(--amber);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-left">
+      <h1>1:1 Manager Briefing</h1>
+      <p>Mohit Nathwani &nbsp;·&nbsp; Software Portfolio Management (SPM) &nbsp;·&nbsp; Book of Business A — Software Development</p>
+    </div>
+    <div class="badge">21 December 2026</div>
+  </div>
+
+
+  <!-- ─────────────────────────────────────────────────
+       SECTION 1 — SAM AI CHATBOT
+  ──────────────────────────────────────────────────── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🤖</div>
+      <div>
+        <div class="section-title">Software Asset Management (SAM) Artificial Intelligence (AI) Chatbot</div>
+        <div class="section-sub">Internal chatbot fully live · Positive user feedback received</div>
+      </div>
+    </div>
+
+    <div class="card-grid">
+
+      <div class="card">
+        <div class="card-title"><span class="dot dot-green"></span> Internal Chatbot</div>
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.9rem;">
+          <div class="status-pill"><span class="dot dot-green"></span> Fully Live</div>
+        </div>
+        <p style="font-size:1.05rem;font-weight:700;color:var(--green);margin-bottom:0.7rem;">Achieved &nbsp;·&nbsp; Delivered &nbsp;·&nbsp; Already in Action</p>
+        <p><strong style="color:var(--text)">Work procedures:</strong> All work procedures fully updated and uploaded to the ONE AI space — no items outstanding.</p>
+        <p style="margin-top:0.5rem;"><strong style="color:var(--text)">Status:</strong> Chatbot is fully functional and already in active use by the SAM team.</p>
+        <p style="margin-top:0.5rem;"><strong style="color:var(--green)">User feedback:</strong> Positive feedback received from users — the chatbot is meeting expectations and delivering value from day one.</p>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ─────────────────────────────────────────────────
+       SECTION 2 — SOFTWARE WAREHOUSE (SWHub) POC
+  ──────────────────────────────────────────────────── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🔬</div>
+      <div>
+        <div class="section-title">Software Warehouse (SWHub) — Proof of Concept (POC)</div>
+      </div>
+    </div>
+
+    <div class="info-block">
+      <p style="font-size:1.05rem;font-weight:700;color:var(--green);margin-bottom:0.9rem;">POC Completed &nbsp;·&nbsp; Demoed to Nicole &nbsp;·&nbsp; Everything Documented</p>
+      <p>The POC has been fully completed — all processes have been documented, an end-to-end flowchart is in place, and the POC was successfully demoed to Nicole (key stakeholder). All outputs — process flows, stakeholder inputs, and POC design — are fully documented and ready for the next phase.</p>
+    </div>
+
+    <ul class="action-list" style="margin-top:0.8rem;">
+      <li>
+        <span class="dot dot-green" style="margin-top:4px;flex-shrink:0"></span>
+        All processes documented and flowchart created
+        <span class="owner">Done</span>
+      </li>
+      <li>
+        <span class="dot dot-green" style="margin-top:4px;flex-shrink:0"></span>
+        POC demoed to Nicole and all stakeholders
+        <span class="owner">Done</span>
+      </li>
+    </ul>
+  </div>
+
+
+  <!-- ─────────────────────────────────────────────────
+       SECTION 3 — PORTFOLIO (Publisher Handovers)
+  ──────────────────────────────────────────────────── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">📦</div>
+      <div>
+        <div class="section-title">Publisher Portfolio — Handover Status</div>
+        <div class="section-sub">8 publishers transferring to Mohit by 31 Dec 2026 · 3 complete · 2 in progress · 3 planned · JetBrains remains with Danail</div>
+      </div>
+    </div>
+
+    <table style="margin-bottom:0;">
+      <thead>
+        <tr>
+          <th>Publisher</th>
+          <th>Status</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td colspan="3" style="padding:0.4rem 0.9rem;background:var(--bg);"><span class="divider-label" style="margin:0;display:inline-block;">Completed — 3 publishers</span></td></tr>
+        <tr>
+          <td><strong>Autodesk</strong></td>
+          <td><span class="tag tag-green">Handover Complete</span></td>
+          <td>Renewal completed with Leyli Sahatova; charge-out structure confirmed; full ownership transferred</td>
+        </tr>
+        <tr>
+          <td><strong>Idera</strong></td>
+          <td><span class="tag tag-green">Handover Complete</span></td>
+          <td>Renewal completed with Catalina Horoiu; charge-out structure confirmed; full ownership transferred</td>
+        </tr>
+        <tr>
+          <td><strong>JFrog</strong></td>
+          <td><span class="tag tag-green">Handover Complete</span></td>
+          <td>All renewals completed with Theresa White; charge-out structure confirmed; full ownership transferred</td>
+        </tr>
+        <tr><td colspan="3" style="padding:0.4rem 0.9rem;background:var(--bg);"><span class="divider-label" style="margin:0;display:inline-block;">Active — 2 publishers in progress</span></td></tr>
+        <tr>
+          <td><strong>GitLab</strong></td>
+          <td><span class="tag tag-amber">Handover In Progress</span></td>
+          <td>Renewal done; recharge set up; handover in progress</td>
+        </tr>
+        <tr>
+          <td><strong>The Qt Company</strong></td>
+          <td><span class="tag tag-amber">Handover In Progress</span></td>
+          <td>Renewal ongoing with Danail Hristov; IT Asset Management (ITAM) data and charge-out review under way</td>
+        </tr>
+        <tr><td colspan="3" style="padding:0.4rem 0.9rem;background:var(--bg);"><span class="divider-label" style="margin:0;display:inline-block;">Planned — 3 publishers not yet started</span></td></tr>
+        <tr>
+          <td><strong>Canva</strong></td>
+          <td><span class="tag tag-muted">Planned</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><strong>Craft.to</strong></td>
+          <td><span class="tag tag-muted">Planned</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><strong>Aspose</strong></td>
+          <td><span class="tag tag-muted">Planned</span></td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+
+  <!-- ─────────────────────────────────────────────────
+       SECTION 4 — GENERAL TOPICS
+  ──────────────────────────────────────────────────── -->
+  <div class="section" style="margin-top:1.2rem;">
+    <div class="section-header">
+      <div class="section-icon">💬</div>
+      <div>
+        <div class="section-title">General Topics</div>
+      </div>
+    </div>
+
+    <div class="card-grid">
+
+      <div class="card">
+        <div class="card-title"><span class="dot dot-green"></span> Relocation — Czech Republic</div>
+        <div class="status-pill" style="margin-bottom:0.7rem;"><span class="dot dot-green"></span> Successful</div>
+        <p>Relocation to Czech Republic successfully completed — now based in Prague.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="dot dot-blue"></span> Leave — India (Brother's Wedding)</div>
+        <div class="status-pill" style="margin-bottom:0.7rem;"><span class="dot dot-blue"></span> Posted in Leave & SAM Calendar</div>
+        <p><strong style="color:var(--text)">Dates:</strong> 18–29 December 2026</p>
+        <p style="margin-top:0.4rem;">Attending brother's wedding in India. Leave already posted in both the leave calendar and SAM calendar.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="dot dot-muted"></span> Anything from Your Side?</div>
+        <p style="color: var(--muted); font-style: italic;">Open floor — topics or updates from Karen.</p>
+      </div>
+
+    </div>
+  </div>
+
+
+</body>
+</html>
